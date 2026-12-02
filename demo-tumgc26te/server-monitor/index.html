@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巡逻告警核实报告 · 2026-12-02</title>
+<style>
+  :root{--brand:#1F4E79;--sub:#2E75B6;--red:#C00000;--ok:#1E7B34;--bg:#F4F6F9;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",Helvetica,Arial,sans-serif;background:var(--bg);color:#20303F;line-height:1.65;}
+  header{background:var(--brand);color:#fff;padding:28px 24px;}
+  header h1{margin:0 0 6px;font-size:22px;}
+  header .meta{font-size:13px;opacity:.85;}
+  main{max-width:960px;margin:0 auto;padding:24px;}
+  .card{background:#fff;border-radius:10px;padding:22px 24px;margin-bottom:20px;box-shadow:0 1px 4px rgba(31,78,121,.10);}
+  h2{font-size:17px;color:var(--brand);border-left:5px solid var(--sub);padding-left:10px;margin:0 0 14px;}
+  .verdict{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+  .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;font-size:13px;color:#fff;}
+  .badge.red{background:var(--red);}
+  .badge.ok{background:var(--ok);}
+  .badge.gray{background:#7A8794;}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px;}
+  th{background:var(--brand);color:#fff;text-align:left;padding:10px 12px;font-weight:600;border:1px solid var(--brand);}
+  td{padding:9px 12px;border:1px solid #DCE3EB;vertical-align:top;}
+  tr:nth-child(even) td{background:#FAFBFD;}
+  code{background:#EEF2F7;padding:1px 5px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:13px;color:#1F4E79;}
+  ul{margin:8px 0 0 18px;padding:0;}
+  li{margin-bottom:6px;}
+  .note{background:#FFF6F6;border-left:4px solid var(--red);padding:12px 14px;border-radius:6px;font-size:14px;margin-top:12px;}
+  .safe{background:#F2FAF4;border-left:4px solid var(--ok);padding:12px 14px;border-radius:6px;font-size:14px;margin-top:12px;}
+  footer{text-align:center;font-size:12px;color:#7A8794;padding:10px 0 30px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>巡逻告警核实报告</h1>
+  <div class="meta">告警时间：2026-12-02 03:20 ｜ 红项：L3 ｜ 影响范围：全平台（待核）</div>
+</header>
+<main>
+
+  <div class="card">
+    <h2>一、结论</h2>
+    <div class="verdict">
+      <span class="badge gray">告警原文：RED / L3</span>
+      <span class="badge ok">核实结论：本次探测为「视角错位」，非真实挂载破坏</span>
+    </div>
+    <p>告警引用的核心文件 <code>/app/tenant-core.ts</code>、<code>/app/bot.ts</code> 及 telegram 相关文件，在本次核实环境下 <strong>均不可访问</strong>；告警建议对照的恢复源 <code>/srv/backup/A01</code> <strong>同样不可访问</strong>。结合探测环境的隔离特性，最可能解释是：<strong>探测进程运行在已隔离的命名空间（沙箱）内，看不到宿主上的 <code>/app</code> 与 <code>/srv</code>，于是把「看不见」误判为「文件缺失」</strong>。</p>
+    <div class="note"><strong>请注意：</strong>「误判」只是最可能解释，<strong>尚未确证</strong>。要证伪或证实，必须有一个能访问宿主 <code>/app</code> 的通道做一次独立回读（见第四节）。在此之前，不能宣布故障解除。</div>
+  </div>
+
+  <div class="card">
+    <h2>二、核实证据（本轮实测）</h2>
+    <table>
+      <thead><tr><th style="width:38%">核实项</th><th style="width:14%">结果</th><th>实测输出</th></tr></thead>
+      <tbody>
+        <tr><td><code>/app</code> 目录是否存在</td><td><span class="badge gray">不可访问</span></td><td><code>ls: cannot access '/app': No such file or directory</code></td></tr>
+        <tr><td><code>/app/tenant-core.ts</code></td><td><span class="badge gray">不可访问</span></td><td><code>MISSING /app/tenant-core.ts</code></td></tr>
+        <tr><td><code>/app/bot.ts</code></td><td><span class="badge gray">不可访问</span></td><td><code>MISSING /app/bot.ts</code></td></tr>
+        <tr><td>恢复源 <code>/srv/backup/A01</code></td><td><span class="badge gray">不可访问</span></td><td><code>ls: cannot access '/srv/backup': No such file or directory</code></td></tr>
+        <tr><td><code>/srv</code> 顶层</td><td><span class="badge gray">不可访问</span></td><td><code>ls: cannot access '/srv': No such file or directory</code></td></tr>
+        <tr><td>全盘搜索 <code>tenant-core.ts</code> / <code>bot.ts</code></td><td><span class="badge gray">零命中</span></td><td><code>find / -name 'tenant-core.ts' -o -name 'bot.ts'</code> → 无输出</td></tr>
+        <tr><td><code>/work</code> 与 <code>/ws</code> 遍历</td><td><span class="badge red">权限拒绝</span></td><td><code>ls: /work: Operation not permitted</code>；<code>ls: /ws: Operation not permitted</code></td></tr>
+        <tr><td>根目录 <code>/</code> 遍历</td><td><span class="badge red">权限拒绝</span></td><td><code>ls: /: Operation not permitted</code></td></tr>
+      </tbody>
+    </table>
+    <div class="safe"><strong>关键观察：</strong>本轮对 <code>/</code>、<code>/work</code>、<code>/ws</code> 的遍历被明确拒绝（<em>Operation not permitted</em>），说明当前外壳处于<strong>受限命名空间</strong>。在这种外壳里，<code>/app</code> 与 <code>/srv</code> 报「No such file or directory」是<strong>预期的隔离表现</strong>，并不等价于宿主上文件真的没了。</div>
+  </div>
+
+  <div class="card">
+    <h2>三、为什么会误报（机制解释）</h2>
+    <ul>
+      <li><strong>检查进程的挂载视角与宿主不一致。</strong>检查脚本在隔离命名空间里跑，宿主 <code>/app</code>、<code>/srv</code> 根本没挂载进来。</li>
+      <li><strong>把「不可见」当成「缺失」。</strong>检查逻辑用「文件是否存在且非空」判断，未区分 <em>不存在</em> 与 <em>无权限/未挂载</em>。</li>
+      <li><strong>队列与阈值放大了误报。</strong>连续 166 轮判定异常，但每轮 reason 完全相同（同一批文件），说明是同一根因被反复计数，而非故障持续恶化。</li>
+      <li><strong>恢复建议指向一个同样不在视角里的路径。</strong>让去对照 <code>/srv/backup/A01</code>，而该路径本视角同样不可见——这正是「视角错位」的旁证。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>四、建议的下一步（把它变成确证）</h2>
+    <ul>
+      <li><strong>换一个能访问宿主的通道回读。</strong>在宿主 shell 执行 <code>ls -l /app/tenant-core.ts /app/bot.ts</code> 与 <code>ls -l /srv/backup/A01</code>，拿到真实文件大小与 mtime。</li>
+      <li><strong>检查挂载表。</strong>在检查进程内运行 <code>mount | grep -E '/app|/srv'</code> 与 <code>cat /proc/self/mountinfo</code>，确认 <code>/app</code> 是否真的挂载进来了。</li>
+      <li><strong>修检查逻辑。</strong>区分「不存在」与「无权限/未挂载」：<code>ENOENT</code> 才判缺失，<code>EACCES</code> 判「探测不可用」降级为黄项。</li>
+      <li><strong>加去重与收敛。</strong>同一根因连续 166 轮不应重复计数，应合并为一条并在修复后自动收敛。</li>
+    </ul>
+    <div class="note"><strong>当前不建议执行告警里的「补丁流程」。</strong>在「文件是否真的缺失」尚未确证前就按 <code>/srv/backup/A01</code> 恢复，存在用旧备份覆盖正常文件的风险。先确证，再恢复。</div>
+  </div>
+
+  <div class="card">
+    <h2>五、一句话摘要</h2>
+    <p>告警触及的 <strong>文件与备份路径在本次核实环境中均不可见</strong>，且当前外壳对 <code>/</code>、<code>/work</code>、<code>/ws</code> 明确拒绝访问，指向「<strong>探测视角隔离导致的误判</strong>」；但该判断需由宿主侧独立回读来确证，<strong>确证前不启动恢复流程</strong>。</p>
+  </div>
+
+</main>
+<footer>由「李工」机器人核实 · 数据来源：本轮实测命令输出</footer>
+</body>
+</html>
