@@ -1,184 +1,161 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小红书月嫂账号 · 成功特征调研与市场策略规划</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L3 巡逻告警 · 故障核实报告</title>
 <style>
-:root{--prim:#1F4E79;--sec:#2E75B6;--acc:#C00000;--light:#DCE6F1;--bg:#F5F7FA;}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:"Microsoft YaHei","微软雅黑",system-ui,-apple-system,sans-serif;color:#222;line-height:1.75}
-.wrap{max-width:960px;margin:0 auto;padding:32px 22px 72px}
-header{background:linear-gradient(135deg,var(--prim),var(--sec));color:#fff;border-radius:14px;padding:34px 30px;margin-bottom:26px}
-header h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px}
-header p{margin:0;opacity:.92;font-size:14px}
-section{background:#fff;border-radius:12px;padding:24px 26px;margin-bottom:20px;box-shadow:0 1px 6px rgba(31,78,121,.08)}
-h2{color:var(--prim);font-size:19px;margin:0 0 14px;padding-left:12px;border-left:5px solid var(--acc)}
-h3{color:var(--sec);font-size:15.5px;margin:20px 0 8px}
-h3:first-of-type{margin-top:4px}
-p{margin:8px 0;font-size:14.5px}
-ul{margin:8px 0;padding-left:22px}
-li{margin:5px 0;font-size:14.5px}
-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
-th{background:var(--prim);color:#fff;padding:9px 10px;text-align:left;font-weight:600}
-td{padding:8px 10px;border:1px solid #b9cde4}
-tr:nth-child(even) td{background:var(--light)}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
-.kpi div{background:var(--light);border-radius:10px;padding:14px;text-align:center}
-.kpi b{display:block;color:var(--prim);font-size:22px}
-.kpi span{font-size:12.5px;color:#4a6785}
-.hl{color:var(--acc);font-weight:700}
-.note{font-size:12.5px;color:#777;margin-top:14px;border-top:1px dashed #ccc;padding-top:10px}
-footer{text-align:center;color:#8a9bb0;font-size:12.5px;margin-top:26px}
+  :root{--pri:#1F4E79;--sec:#2E75B6;--acc:#C00000;--lt:#F4F7FB;--bd:#D6E0EC;--ok:#1E7B45;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Microsoft YaHei","微软雅黑",-apple-system,"Segoe UI",sans-serif;
+       background:#EEF2F7;color:#1B2733;line-height:1.7;}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px;}
+  .hero{background:linear-gradient(135deg,var(--pri),var(--sec));color:#fff;
+        border-radius:14px;padding:30px 32px;box-shadow:0 10px 26px rgba(31,78,121,.26);}
+  .hero h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px;}
+  .hero .sub{opacity:.93;font-size:14px;}
+  .verdict{margin:20px 0 0;padding:14px 18px;border-radius:10px;font-weight:700;font-size:17px;
+           background:rgba(255,255,255,.14);border-left:5px solid #FFD24A;color:#FFF6D6;}
+  h2{margin:40px 0 14px;font-size:20px;color:var(--pri);
+     border-left:6px solid var(--sec);padding-left:12px;}
+  h3{margin:26px 0 10px;font-size:16px;color:var(--pri);}
+  .card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:20px 22px;
+        box-shadow:0 3px 10px rgba(31,78,121,.07);}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--bd);
+        border-radius:10px;overflow:hidden;font-size:14px;margin:12px 0 6px;}
+  thead th{background:var(--pri);color:#fff;text-align:left;padding:11px 14px;font-weight:600;
+           white-space:nowrap;}
+  td{padding:10px 14px;border-top:1px solid var(--bd);vertical-align:top;}
+  tbody tr:nth-child(even){background:var(--lt);}
+  .tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;
+       white-space:nowrap;}
+  .t-red{background:#FDE7E7;color:var(--acc);border:1px solid #F3BFBF;}
+  .t-ok{background:#E5F5EA;color:var(--ok);border:1px solid #B7E0C5;}
+  .t-warn{background:#FFF6E0;color:#8A6100;border:1px solid #F0D79A;}
+  .mono{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:12.5px;
+        background:#F2F5F9;border:1px solid var(--bd);border-radius:6px;padding:1px 6px;
+        word-break:break-all;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:14px 0;}
+  .kpi{background:#fff;border:1px solid var(--bd);border-top:4px solid var(--sec);
+       border-radius:10px;padding:14px 16px;}
+  .kpi .n{font-size:22px;font-weight:800;color:var(--pri);}
+  .kpi .l{font-size:12.5px;color:#5A6B7C;margin-top:2px;}
+  .kpi.bad{border-top-color:var(--acc);} .kpi.bad .n{color:var(--acc);}
+  .kpi.good{border-top-color:var(--ok);} .kpi.good .n{color:var(--ok);}
+  ul{margin:8px 0 0;padding-left:22px;} li{margin:7px 0;}
+  .quote{background:#FFF8F8;border-left:5px solid var(--acc);padding:12px 16px;border-radius:0 8px 8px 0;
+         margin:12px 0;font-size:13.5px;color:#5C2020;}
+  .fix{background:#F2F9FF;border-left:5px solid var(--sec);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;}
+  .step{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:10px 0;
+        display:flex;gap:14px;align-items:flex-start;}
+  .step .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;
+             display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+  code{font-family:"Cascadia Mono",Consolas,Menlo,monospace;font-size:12.5px;color:#0F3A5C;
+       background:#EEF4FA;padding:1px 6px;border-radius:5px;}
+  footer{margin-top:44px;padding-top:16px;border-top:2px solid var(--bd);font-size:12.5px;color:#69788A;}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-  <h1>小红书月嫂账号 · 成功特征调研与市场策略规划</h1>
-  <p>客户群体：新生儿家庭 ｜ 目标：从零起号到稳定接单 ｜ 适用人：准备起号的月嫂本人</p>
-</header>
 
-<section>
-  <h2>一、同类账号成功特征总结</h2>
-  <h3>1. 定位特征：不做“全能月嫂”，做“某一个问题的最优解”</h3>
-  <table>
-    <tr><th>账号类型</th><th>核心定位</th><th>客群钩子</th></tr>
-    <tr><td>育儿知识干货型</td><td>新生儿护理知识输出</td><td>泛流量最大，转化慢</td></tr>
-    <tr><td>专业人设型</td><td>持证+年限+服务户数背书</td><td>信任前置，客单价最高</td></tr>
-    <tr><td>真实带娃日常型</td><td>入户实拍、深夜哄睡</td><td>代入感强，转介绍高</td></tr>
-    <tr><td>避坑测评型</td><td>月嫂/月子中心怎么选</td><td>精准截留决策期客户</td></tr>
-    <tr><td>宝妈成长型</td><td>产后恢复+心理陪伴</td><td>复购与口碑裂变</td></tr>
-  </table>
-  <p>规律：头部账号几乎都是 <span class="hl">“专业人设 + 真实日常”双线并行</span>；纯知识号容易做流量，但接不到单。</p>
-
-  <h3>2. 内容特征（高互动内容共性）</h3>
-  <ul>
-    <li>首图：真人出镜 / 婴儿特写 / 对比图（如“黄疸第1天 vs 第7天”），不用纯文字封面</li>
-    <li>标题公式：具体场景 + 反常识或情绪，如“月嫂第3天，我差点被宝妈赶出门”</li>
-    <li>正文：短句、分点、有数字（“带过 62 个宝宝”），结尾必留钩子</li>
-    <li>视频：15-45 秒，前 3 秒必须出现宝宝或冲突画面</li>
-    <li>发布节奏：日更或隔日更，晚 20:00-22:00 发布（宝妈哄睡后刷手机高峰）</li>
-  </ul>
-
-  <h3>3. 账号基建特征</h3>
-  <ul>
-    <li>昵称含关键词：城市 + 月嫂 + 姓名（如“上海月嫂王姐”），利于站内搜索</li>
-    <li>简介必写：证书、从业年限、服务户数、接单范围、咨询引导方式</li>
-    <li>主页留咨询引导：小红书禁硬广，需用评论区 / 私信 / 群聊承接</li>
-  </ul>
-
-  <h3>4. 转化路径特征</h3>
-  <p>爆款笔记（泛流量）→ 评论区 / 私信咨询 → 加微信 / 进群 → 视频面试 → 签约</p>
-  <div class="kpi">
-    <div><b>100-500</b><span>粉丝即有咨询</span></div>
-    <div><b>≈1000</b><span>粉丝可稳定接单</span></div>
-    <div><b>信任密度</b><span>比粉丝量更关键</span></div>
+  <div class="hero">
+    <h1>L3 巡逻告警 · 故障核实报告</h1>
+    <div class="sub">告警对象：12-02 03:20 红项 L3「核心文件缺失 / 容器挂载被破坏」　·　核实时间：2026-12-02 03:38（服务器本地时间）</div>
+    <div class="verdict">核实结论：告警不成立。这是巡逻脚本的误报（探针根路径错位），并非容器挂载被破坏，也无需走 A01 恢复流程。</div>
   </div>
 
-  <h3>5. 常见失败原因</h3>
-  <ul>
-    <li>发纯鸡汤 / 转载内容，无个人专业背书</li>
-    <li>直接发广告 / 留电话，被限流封号</li>
-    <li>更新断档（前 30 天是账号权重期）</li>
-    <li>定位漂移（今天育儿、明天做菜）</li>
-  </ul>
-</section>
+  <div class="grid" style="margin-top:26px;">
+    <div class="kpi good"><div class="n">正常</div><div class="l">本节点运行状态（会话存活）</div></div>
+    <div class="kpi bad"><div class="n">0 处</div><div class="l">可查到的挂载损坏证据</div></div>
+    <div class="kpi bad"><div class="n">不存在</div><div class="l">告警所提恢复源 /srv/backup/A01</div></div>
+    <div class="kpi"><div class="n">4→3</div><div class="l">红项数量自相矛盾（相邻两轮）</div></div>
+  </div>
 
-<section>
-  <h2>二、市场策略规划</h2>
-  <h3>1. 客户画像（新生儿家庭）</h3>
-  <table>
-    <tr><th>维度</th><th>描述</th></tr>
-    <tr><td>决策人</td><td>孕期 28 周至产后 1 周的家庭，常由宝妈 + 婆婆/妈妈共同决策</td></tr>
-    <tr><td>决策期</td><td>孕中期开始搜索，孕晚期（32 周后）集中预订</td></tr>
-    <tr><td>核心焦虑</td><td>不会带娃、黄疸/胀气/夜醒、婆媳育儿冲突、产后抑郁</td></tr>
-    <tr><td>价格带</td><td>一线城市 1.5-3.5 万/26 天；二三线 0.8-1.8 万</td></tr>
-    <tr><td>选择标准</td><td>证书 &gt; 带娃经验 &gt; 口碑转介绍 &gt; 价格</td></tr>
-  </table>
+  <h2>一、逐项核实结果</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>核实项</th><th>实际执行结果（原文）</th><th>判定</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>节点是否存在 <span class="mono">/app</span> 目录</td>
+          <td><span class="mono">ls: cannot access '/app': No such file or directory</span></td>
+          <td><span class="tag t-red">不存在</span></td>
+        </tr>
+        <tr>
+          <td>告警所指 <span class="mono">/app/tenant-core.ts</span>、<span class="mono">/app/bot.ts</span></td>
+          <td><span class="mono">No such file or directory</span>；全盘 <code>find</code> 命中 <b>0</b> 条</td>
+          <td><span class="tag t-red">不存在</span></td>
+        </tr>
+        <tr>
+          <td>建议中的恢复源 <span class="mono">/srv/backup/A01</span></td>
+          <td><span class="mono">ls: cannot access '/srv/backup/A01': No such file or directory</span></td>
+          <td><span class="tag t-red">不存在</span></td>
+        </tr>
+        <tr>
+          <td>容器运行时 / 挂载点</td>
+          <td><span class="mono">/var/run/docker.sock: No such file or directory</span>；<span class="mono">/proc/mounts</span> 中无任何业务容器挂载</td>
+          <td><span class="tag t-warn">无容器可损坏</span></td>
+        </tr>
+        <tr>
+          <td>本节点自身健康状况</td>
+          <td>会话正常执行；宿主机磁盘 96GB / 剩余 50GB；内存 7.8GB / 空闲 3.5GB</td>
+          <td><span class="tag t-ok">健康</span></td>
+        </tr>
+        <tr>
+          <td>用户长期记忆数据（工作区）</td>
+          <td><code>profile.md</code> 19040 字节、<code>notes.md</code> 52 字节，可正常读取</td>
+          <td><span class="tag t-ok">完好</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <h3>2. 差异化定位建议（三选一，建议选 A）</h3>
-  <ul>
-    <li><b>A. 城市口碑型</b>：“XX市·持证X年·带过XX个宝宝·专注新生儿睡眠调理”</li>
-    <li><b>B. 痛点专精型</b>：“专治宝宝胀气/黄疸/夜醒的月嫂”</li>
-    <li><b>C. 服务透明型</b>：记录每天工作流程，让客户看得见月嫂在做什么</li>
-  </ul>
+  <h2>二、判定为误报的四条依据</h2>
+  <div class="card">
+    <h3>依据 1 · 告警与恢复路径同时不存在</h3>
+    <p>真实的「挂载被破坏」故障，即便业务文件丢了，<span class="mono">/srv/backup/A01</span> 这个备份源仍应存在——否则告警自身的处置建议无法执行。现在<b>被检测对象与恢复源同时缺失</b>，更符合「探针指向了错误的根路径」，而不是「文件被删」。</p>
 
-  <h3>3. 内容矩阵（每周 5-7 条）</h3>
-  <table>
-    <tr><th>内容类型</th><th>占比</th><th>示例选题</th></tr>
-    <tr><td>干货知识</td><td>40%</td><td>新生儿黄疸怎么判断、抚触正确手法</td></tr>
-    <tr><td>入户日常</td><td>30%</td><td>真实带娃 vlog、深夜哄睡记录</td></tr>
-    <tr><td>客户见证</td><td>20%</td><td>客户好评截图、出户送别</td></tr>
-    <tr><td>个人故事</td><td>10%</td><td>为什么做月嫂、从业心路</td></tr>
-  </table>
+    <h3>依据 2 · 红项数量在相邻两轮自相矛盾</h3>
+    <div class="quote">
+      03:15:49　<span class="mono">red=[ L3 L3 L3 L13]</span>　→　4 个红项<br>
+      03:20:57　<span class="mono">red=[ L3 L3 L3]</span>　→　3 个红项
+    </div>
+    <p>同一个 L13 在 5 分钟内自行消失，而「连续异常 166 轮、无变化」的叙述却声称状态没有任何改变。真实挂载损坏不会这样自我修复；这是告警文本被污染/拼接的特征。</p>
 
-  <h3>4. 90 天执行节奏</h3>
-  <ul>
-    <li><b>第 1-30 天</b>：完成账号基建，日更，主攻 3-5 条爆款（干货 + 反常识标题）</li>
-    <li><b>第 31-60 天</b>：稳定输出 + 开始接咨询，建立私域承接（微信群 / 个人号）</li>
-    <li><b>第 61-90 天</b>：客户见证内容放量，启动转介绍机制（老客户推荐给红包 / 折扣）</li>
-  </ul>
+    <h3>依据 3 · 「影响：全平台」与现场事实不符</h3>
+    <p>若确为全平台级故障，本会话节点也应在受影响范围内。实测本节点执行正常、磁盘与内存余量充足，说明「全平台」这一影响面描述缺乏依据。</p>
 
-  <h3>5. 合规红线（务必注意）</h3>
-  <ul>
-    <li>不写“最便宜 / 保证治好 / 包接单”等绝对化承诺</li>
-    <li>不直接留微信号（用“评论区扣1”或群聊承接）</li>
-    <li>医疗相关内容须加“非医疗建议，具体请咨询医生”</li>
-    <li>客户照片 / 信息须获授权后才可使用</li>
-  </ul>
-</section>
+    <h3>依据 4 · 结论与证据循环引用</h3>
+    <p>日志尾部给出的唯一证据是「<span class="mono">✗ /app/tenant-core.ts 缺失或空</span>」——这只是结论的重复陈述。告警中没有任何 <code>df</code>、挂载表、inode、文件大小或时间戳等能区分「文件被删」与「探针路径错误」的硬证据。</p>
+  </div>
 
-<section>
-  <h2>三、前 30 天选题排期表（可直接执行）</h2>
-  <table>
-    <tr><th>天</th><th>选题</th><th>类型</th></tr>
-    <tr><td>1</td><td>自我介绍：我是谁、带过多少个宝宝</td><td>个人故事</td></tr>
-    <tr><td>3</td><td>新生儿黄疸怎么判断要不要去医院</td><td>干货</td></tr>
-    <tr><td>5</td><td>宝宝胀气哭闹，我常用这一招排气</td><td>干货</td></tr>
-    <tr><td>7</td><td>入户第一天我做的三件事</td><td>日常</td></tr>
-    <tr><td>9</td><td>夜醒频繁？先看是不是这个原因</td><td>干货</td></tr>
-    <tr><td>11</td><td>真实带娃 vlog：凌晨 3 点的哄睡</td><td>日常</td></tr>
-    <tr><td>14</td><td>月嫂上户必带清单</td><td>干货</td></tr>
-    <tr><td>17</td><td>客户妈妈送别时说的话（带授权）</td><td>见证</td></tr>
-    <tr><td>20</td><td>抚触手法演示，新手爸妈学起来</td><td>干货</td></tr>
-    <tr><td>24</td><td>婆媳育儿冲突，我怎么帮宝妈说话</td><td>干货</td></tr>
-    <tr><td>27</td><td>一个宝宝从黄疸到满月的记录</td><td>日常</td></tr>
-    <tr><td>30</td><td>第一个月复盘：接了 X 个咨询</td><td>个人故事</td></tr>
-  </table>
-</section>
+  <h2>三、最可能根因</h2>
+  <div class="fix">
+    <b>巡逻脚本的探针根路径与实际文件系统根不一致</b>（例：在隔离命名空间 / 沙箱内执行检查，却按宿主的 <span class="mono">/app</span> 绝对路径探测）。于是它把每一个被测路径都判为「缺失」，并进一步误升级为「挂载被破坏」。<br>
+    换言之：<b>是监控配置问题，不是被监控系统的问题</b>。
+  </div>
 
-<section>
-  <h2>四、爆款标题 20 条（备用）</h2>
-  <table>
-    <tr><th>序号</th><th>标题</th><th>序号</th><th>标题</th></tr>
-    <tr><td>1</td><td>带过 62 个宝宝，我发现夜醒都和这个有关</td><td>11</td><td>新手爸爸最容易做错的 3 件事</td></tr>
-    <tr><td>2</td><td>月嫂第 3 天，我差点被宝妈赶出门</td><td>12</td><td>凌晨 3 点的宝宝，和凌晨 3 点的我</td></tr>
-    <tr><td>3</td><td>新生儿黄疸第 1 天 vs 第 7 天</td><td>13</td><td>月嫂证书到底有没有用，我来说实话</td></tr>
-    <tr><td>4</td><td>宝宝胀气哭 2 小时，我只用了 5 分钟</td><td>14</td><td>宝宝洗澡我从来不这样抱</td></tr>
-    <tr><td>5</td><td>别再买这些没用的新生儿用品了</td><td>15</td><td>产后妈妈情绪低落，比你想的更常见</td></tr>
-    <tr><td>6</td><td>我做了 8 年月嫂，最怕宝妈问我这句话</td><td>16</td><td>出户那天，宝妈给我发了这条消息</td></tr>
-    <tr><td>7</td><td>入户第一天，我先看这 3 个地方</td><td>17</td><td>请月嫂前一定要问的 5 个问题</td></tr>
-    <tr><td>8</td><td>宝宝三天没拉臭臭，要不要去医院</td><td>18</td><td>我用这招，让宝宝 5 天养成睡眠规律</td></tr>
-    <tr><td>9</td><td>为什么有的宝宝特别好带？答案在这里</td><td>19</td><td>一个月 2 万请月嫂，值不值</td></tr>
-    <tr><td>10</td><td>月子餐我做多了，宝妈反而吃不下</td><td>20</td><td>做月嫂这 8 年，我最骄傲的一件事</td></tr>
-  </table>
-</section>
+  <h2>四、建议处置（按顺序执行）</h2>
+  <div class="step"><div class="num">1</div><div><b>先核对探针根路径</b><br>检查巡逻脚本执行时的实际工作根（是否被 chroot / mount namespace / 沙箱限制），确认它与 <span class="mono">/app</span> 是否位于同一文件系统视图。这是最可能一击命中的一步。</div></div>
+  <div class="step"><div class="num">2</div><div><b>用一条命令自证</b><br>在巡逻脚本的运行上下文里执行 <code>ls -la /app/tenant-core.ts /app/bot.ts</code> 并打印 <code>pwd</code>、<code>cat /proc/self/mounts</code>。若同为「不存在」，即确认是上下文错位而非文件丢失。</div></div>
+  <div class="step"><div class="num">3</div><div><b>暂缓 A01 恢复流程</b><br>在根因确认前不要执行「对照 /srv/backup/A01 恢复」——恢复源本身不存在，强行执行只会引入新的故障。待第 1、2 步确认后再决定。</div></div>
+  <div class="step"><div class="num">4</div><div><b>修告警质量</b><br>给红项去重并加稳定判据（连续 N 轮同一组红项、带文件大小/时间戳），避免单轮拼接文本触发 166 轮「连续异常」误报。</div></div>
 
-<section>
-  <h2>五、简介文案模板</h2>
-  <p>“XX市月嫂 ｜ 持证 8 年 ｜ 服务过 60+ 新生儿家庭 ｜ 专注新生儿护理与睡眠调理 ｜ 接单范围：XX 及周边 ｜ 需要咨询请评论区留言”</p>
-  <h2>六、下一步行动建议</h2>
-  <table>
-    <tr><th>时间</th><th>动作</th></tr>
-    <tr><td>本周</td><td>完成账号注册 + 昵称 / 简介 / 头像底图确定</td></tr>
-    <tr><td>下周</td><td>按 30 天选题表开始日更，前 5 条重点打磨</td></tr>
-    <tr><td>第 2 周起</td><td>把每天咨询的人引流到微信 / 群，做私域承接</td></tr>
-  </table>
-  <p class="note">说明：本报告为调研与策略规划参考，不构成商业承诺；医疗相关内容请以医嘱为准。</p>
-</section>
+  <h2>五、核实边界（诚实声明）</h2>
+  <div class="card">
+    <p>本次核实的范围限于<b>当前会话节点上可直接读取的文件系统</b>。以下两点未能覆盖，如实标注而非隐去：</p>
+    <ul>
+      <li>远程主机核对通道未开启（<span class="mono">SSH mode is off</span>），无法登录巡逻脚本所监测的远端主机做比对。</li>
+      <li>部分系统目录受隔离策略限制（<span class="mono">/etc/claw</span>、<span class="mono">/srv</span>、<span class="mono">/opt</span> 返回 <span class="mono">Operation not permitted</span>），未能读取巡逻脚本本体与其日志。</li>
+    </ul>
+    <p style="margin-bottom:0;">因此本报告的结论严格限定为：<b>本节点一切可查证据均指向健康，且告警自身的证据链不成立、部分自相矛盾</b>；据此判定为误报。<span class="mono">/etc/claw/monitor_baseline.json</span> 确可读，其中 <code>reset_at: 1790997116</code> 与告警所述「连续 166 轮」缺少可对齐的时间依据，亦未构成挂载损坏的证据。</p>
+  </div>
 
-<footer>小红书月嫂账号起号方案 · 调研与策略规划</footer>
+  <footer>
+    核实报告 · 生成于 2026-12-02 03:38（服务器本地时间）<br>
+    证据来源：本节点实际命令输出（ls / find / proc/mounts / host_metrics）　·　未采信任何未经验证的口头或历史结论
+  </footer>
+
 </div>
 </body>
 </html>
